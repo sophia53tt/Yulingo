@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greetings | Yulingo</title>
+<style>
+* {box-sizing:border-box;}
+body {
+  margin:0;
+  background:#FAF8F1;
+  color:#294C38;
+  font-family:Arial,sans-serif;
+}
+header {
+  background:white;
+  padding:22px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+a {
+  color:#47735B;
+  text-decoration:none;
+}
+.logo {
+  font-size:28px;
+  font-weight:bold;
+}
+main {
+  max-width:650px;
+  margin:auto;
+  padding:25px;
+}
+.progress {
+  background:#E2EDDF;
+  height:12px;
+  border-radius:20px;
+  overflow:hidden;
+}
+#bar {
+  background:#47735B;
+  height:100%;
+  width:0;
+  transition:width .3s;
+}
+.card {
+  background:white;
+  padding:30px;
+  border-radius:25px;
+  text-align:center;
+  margin:25px 0;
+}
+.panda {font-size:65px;}
+.chinese {
+  font-size:55px;
+  margin:20px 0;
+}
+.pinyin {
+  font-size:23px;
+  color:#47735B;
+}
+button {
+  background:#47735B;
+  color:white;
+  border:none;
+  padding:16px;
+  border-radius:14px;
+  font-size:17px;
+  cursor:pointer;
+}
+button:disabled {
+  opacity:.5;
+  cursor:default;
+}
+.audio {
+  background:#E2EDDF;
+  color:#294C38;
+}
+.next {width:100%;}
+.option {
+  display:block;
+  width:100%;
+  background:#FAF8F1;
+  color:#294C38;
+  border:2px solid #E2EDDF;
+  margin:12px 0;
+}
+.correct {
+  background:#D8ECD5;
+  border-color:#47735B;
+}
+.wrong {
+  background:#F6E5EA;
+  border-color:#C87B8C;
+}
+#feedback {min-height:24px;}
+small {color:#657368;}
+</style>
+</head>
+<body>
+
+<header>
+<a class="logo" href="index.html">语 yulingo.</a>
+<a href="lessons.html">Exit lesson</a>
+</header>
+
+<main>
+
+<p>Unit 1 · Lesson 1 — Greetings</p>
+
+<div class="progress">
+<div id="bar"></div>
+</div>
+
+<p id="counter"></p>
+
+<div class="card" id="activity"></div>
+
+<button class="next" id="next" onclick="advance()">
+Continue →
+</button>
+
+</main>
+
+<script>
+
+const words = [
+  {zh:"你好", py:"Nǐ hǎo", en:"Hello"},
+  {zh:"谢谢", py:"Xièxie", en:"Thank you"},
+  {zh:"再见", py:"Zàijiàn", en:"Goodbye"},
+  {zh:"早上好", py:"Zǎoshang hǎo", en:"Good morning"},
+  {zh:"对不起", py:"Duìbuqǐ", en:"Sorry"},
+  {zh:"没关系", py:"Méi guānxi", en:"It's okay"}
+];
+
+const questions = [
+  {q:"你好", options:["Goodbye","Hello","Sorry"], answer:1},
+  {q:"谢谢", options:["Thank you","Hello","Good morning"], answer:0},
+  {q:"再见", options:["Sorry","Thank you","Goodbye"], answer:2},
+  {q:"早上好", options:["Good morning","Goodbye","Hello"], answer:0},
+  {q:"对不起", options:["Hello","Sorry","Thank you"], answer:1},
+  {q:"没关系", options:["Goodbye","Good morning","It's okay"], answer:2}
+];
+
+let step = 0;
+let total = words.length + questions.length;
+
+function speak(word) {
+  if (!("speechSynthesis" in window)) {
+    alert("Audio is unavailable in this browser.");
+    return;
+  }
+
+  const audio = new SpeechSynthesisUtterance(word);
+  audio.lang = "zh-CN";
+  audio.rate = 0.8;
+
+  const voice = speechSynthesis.getVoices().find(
+    v => v.lang.toLowerCase().startsWith("zh-cn")
+  );
+
+  if (voice) audio.voice = voice;
+
+  audio.onerror = function() {
+    alert("Audio is unavailable on this device.");
+  };
+
+  speechSynthesis.cancel();
+  speechSynthesis.speak(audio);
+}
+
+function show() {
+  const activity = document.getElementById("activity");
+  const next = document.getElementById("next");
+
+  document.getElementById("bar").style.width =
+    (step / total * 100) + "%";
+
+  document.getElementById("counter").textContent =
+    "Activity " + Math.min(step + 1,total) + " of " + total;
+
+  next.disabled = false;
+
+  if (step < words.length) {
+
+    const word = words[step];
+
+    activity.innerHTML = `
+      <small>LEARN A NEW PHRASE</small>
+      <div class="panda">🐼</div>
+      <h1 class="chinese" lang="zh">${word.zh}</h1>
+      <p class="pinyin">${word.py}</p>
+      <h2>${word.en}</h2>
+      <button class="audio" onclick="speak('${word.zh}')">
+        🔊 Listen
+      </button>
+    `;
+
+  } else if (step < total) {
+
+    const question = questions[step - words.length];
+
+    next.disabled = true;
+
+    activity.innerHTML = `
+      <small>TEST YOUR KNOWLEDGE</small>
+      <div class="panda">🐼</div>
+      <h2>What does this mean?</h2>
+      <h1 class="chinese" lang="zh">${question.q}</h1>
+      ${question.options.map((option,i) =>
+        `<button class="option" onclick="checkAnswer(${i},this)">${option}</button>`
+      ).join("")}
+      <p id="feedback" aria-live="polite"></p>
+    `;
+
+  } else {
+
+    activity.innerHTML = `
+      <div class="panda">🎉</div>
+      <h1>Lesson complete!</h1>
+      <h2>太棒了！</h2>
+      <p>Tài bàng le! — Excellent!</p>
+      <p>You've practised six phrases.</p>
+      <button onclick="location.href='lessons.html'">
+        Back to lessons
+      </button>
+    `;
+
+    next.textContent = "Practise again";
+  }
+}
+
+function checkAnswer(index,button) {
+
+  const question = questions[step - words.length];
+
+  if (index === question.answer) {
+    button.classList.add("correct");
+    document.getElementById("feedback").textContent =
+      "Correct! Well done! 🌸";
+
+    document.getElementById("next").disabled = false;
+
+    document.querySelectorAll(".option").forEach(
+      b => b.disabled = true
+    );
+
+  } else {
+    button.classList.add("wrong");
+    document.getElementById("feedback").textContent =
+      "Not quite. Try again!";
+  }
+}
+
+function advance() {
+  if (step >= total) {
+    step = 0;
+    document.getElementById("next").textContent =
+      "Continue →";
+  } else {
+    step++;
+  }
+
+  show();
+}
+
+show();
+
+</script>
+</body>
+</html>
