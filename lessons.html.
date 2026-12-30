@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mandarin Lessons | Yulingo</title>
+<style>
+* {box-sizing:border-box;}
+body {
+ margin:0;
+ background:#FAF8F1;
+ color:#294C38;
+ font-family:Arial,sans-serif;
+}
+header {
+ background:white;
+ padding:22px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo {
+ font-size:28px;
+ font-weight:bold;
+ color:#47735B;
+ text-decoration:none;
+}
+a {color:#47735B;}
+main {
+ max-width:900px;
+ margin:auto;
+ padding:25px;
+}
+.banner {
+ background:#E2EDDF;
+ border-radius:25px;
+ padding:30px;
+}
+.lesson {
+ background:white;
+ border-radius:20px;
+ padding:25px;
+ margin:18px 0;
+}
+.pink {background:#F6E5EA;}
+button {
+ background:#47735B;
+ color:white;
+ border:0;
+ padding:14px 20px;
+ border-radius:12px;
+ font-size:16px;
+ cursor:pointer;
+}
+.word {
+ background:#E9EFDF;
+ padding:20px;
+ border-radius:15px;
+ margin:12px 0;
+}
+.chinese {
+ font-size:36px;
+ margin:0;
+}
+small {color:#526D59;}
+footer {
+ text-align:center;
+ padding:30px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<a class="logo" href="index.html">语 yulingo.</a>
+<a href="index.html">Home</a>
+</header>
+
+<main>
+
+<div class="banner">
+<small>YOUR MANDARIN JOURNEY</small>
+<h1>Learn Mandarin 🐼</h1>
+<p>Take your first steps towards speaking Chinese.</p>
+<p>Beginner course · Free forever</p>
+</div>
+
+<h2>Unit 1 — The basics</h2>
+
+<div class="lesson">
+<small>LESSON 01</small>
+<h2>👋 Greetings</h2>
+<p>Learn how to say hello, thank you and goodbye.</p>
+<button onclick="openLesson()">Start lesson</button>
+</div>
+
+<div class="lesson pink">
+<small>LESSON 02</small>
+<h2>🌸 Introductions</h2>
+<p>Learn how to introduce yourself.</p>
+<small>Coming soon</small>
+</div>
+
+<div class="lesson">
+<small>LESSON 03</small>
+<h2>🔢 Numbers</h2>
+<p>Learn to count in Mandarin.</p>
+<small>Coming soon</small>
+</div>
+
+<div class="lesson pink">
+<small>LESSON 04</small>
+<h2>💬 Everyday phrases</h2>
+<p>Discover useful expressions.</p>
+<small>Coming soon</small>
+</div>
+
+<section class="lesson" id="firstLesson" hidden>
+<h2>Lesson 1 — Greetings</h2>
+
+<div class="word">
+<p class="chinese" lang="zh">你好</p>
+<p>Nǐ hǎo — Hello</p>
+</div>
+
+<div class="word">
+<p class="chinese" lang="zh">谢谢</p>
+<p>Xièxie — Thank you</p>
+</div>
+
+<div class="word">
+<p class="chinese" lang="zh">再见</p>
+<p>Zàijiàn — Goodbye</p>
+</div>
+
+<h2>Quick quiz</h2>
+<p>What does 你好 mean?</p>
+
+<button onclick="check(false)">Goodbye</button>
+<button onclick="check(true)">Hello</button>
+<button onclick="check(false)">Thank you</button>
+
+<p id="result" aria-live="polite"></p>
+</section>
+
+</main>
+
+<footer>
+<strong>语 Yulingo</strong>
+<p>A little learning, every day.</p>
+</footer>
+
+<script>
+function openLesson(){
+document.getElementById("firstLesson").hidden=false;
+document.getElementById("firstLesson").scrollIntoView({behavior:"smooth"});
+}
+function check(correct){
+document.getElementById("result").textContent=
+correct?"Correct! Well done! 🎉":"Not quite. Try again!";
+}
+</script>
+
+</body>
+</html>...
