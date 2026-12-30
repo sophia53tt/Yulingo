@@ -152,14 +152,15 @@ footer {
 
 <script>
 function openLesson(){
-document.getElementById("firstLesson").hidden=false;
-document.getElementById("firstLesson").scrollIntoView({behavior:"smooth"});
+window.location.href = "lesson1.html";
 }
+
 function check(correct){
-document.getElementById("result").textContent=
-correct?"Correct! Well done! 🎉":"Not quite. Try again!";
+document.getElementById("result").textContent =
+correct ? "Correct! Well done! 🎉" : "Not quite. Try again!";
 }
 </script>
 
 </body>
-</html>...
+</html>
+
