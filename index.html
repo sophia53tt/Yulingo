@@ -171,8 +171,7 @@ footer {
 </footer>
 <script>
 function startLesson(){
-document.getElementById("lesson").hidden=false;
-document.getElementById("lesson").scrollIntoView({behavior:"smooth"});
+window.location.href = "lessons.html";
 }
 function check(correct){
 document.getElementById("result").textContent=correct?"🎉 Correct! Well done!":"Try again!";
