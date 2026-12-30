@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yulingo</title>
+<style>
+* {box-sizing:border-box;}
+body {
+ margin:0;
+ background:#FAF8F1;
+ color:#294C38;
+ font-family:Arial,sans-serif;
+}
+header {
+ background:white;
+ padding:22px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+}
+.logo {
+ font-size:30px;
+ font-weight:bold;
+ color:#47735B;
+}
+nav a {
+ color:#47735B;
+ text-decoration:none;
+ margin:8px;
+}
+main {
+ max-width:1100px;
+ margin:auto;
+ padding:25px;
+}
+.hero {
+ background:#E2EDDF;
+ border-radius:28px;
+ padding:35px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+}
+h1 {
+ font-size:clamp(30px,5vw,50px);
+}
+p {line-height:1.7;}
+.panda {
+ font-size:clamp(60px,12vw,140px);
+}
+button {
+ background:#47735B;
+ color:white;
+ border:none;
+ padding:14px 20px;
+ border-radius:12px;
+ font-size:16px;
+ cursor:pointer;
+}
+.grid {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:18px;
+}
+.card {
+ padding:25px;
+ border-radius:20px;
+ background:#E9EFDF;
+}
+.pink {background:#F6E5EA;}
+.yellow {background:#F6EBD9;}
+.blue {background:#E6EBF3;}
+.emoji {font-size:32px;}
+.lesson {
+ background:white;
+ padding:25px;
+ border-radius:20px;
+ margin-top:25px;
+}
+footer {
+ text-align:center;
+ padding:30px;
+ color:#657368;
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">语 yulingo.</div>
+<nav>
+<a href="#">Home</a>
+<a href="#learn">Learn</a>
+<a href="#about">About</a>
+</nav>
+</header>
+<main>
+<section class="hero">
+<div>
+<small>YOUR LANGUAGE JOURNEY</small>
+<h1>A little learning,<br>every day.</h1>
+<p>Discover Mandarin Chinese at your own pace, completely free.</p>
+<button onclick="startLesson()">Start learning →</button>
+</div>
+<div class="panda">🐼</div>
+</section>
+<h2 id="learn">Explore Mandarin</h2>
+<div class="grid">
+<div class="card">
+<div class="emoji">📚</div>
+<h3>Lessons</h3>
+<p>Learn step by step.</p>
+<button onclick="startLesson()">Begin lesson</button>
+</div>
+<div class="card pink">
+<div class="emoji">🌸</div>
+<h3>Vocabulary</h3>
+<p>Discover new words.</p>
+<small>Coming soon</small>
+</div>
+<div class="card yellow">
+<div class="emoji">✏️</div>
+<h3>Grammar</h3>
+<p>Build sentences.</p>
+<small>Coming soon</small>
+</div>
+<div class="card blue">
+<div class="emoji">🎧</div>
+<h3>Listening</h3>
+<p>Practise understanding Mandarin.</p>
+<small>Coming soon</small>
+</div>
+<div class="card pink">
+<div class="emoji">📖</div>
+<h3>Reading</h3>
+<p>Read in Chinese.</p>
+<small>Coming soon</small>
+</div>
+<div class="card">
+<div class="emoji">⭐</div>
+<h3>Quizzes</h3>
+<p>Test your knowledge.</p>
+<small>Coming soon</small>
+</div>
+</div>
+<section class="lesson" id="lesson" hidden>
+<small>BEGINNER · LESSON 1</small>
+<h2>Greetings</h2>
+<h1>你好</h1>
+<p>Nǐ hǎo — Hello</p>
+<h1>谢谢</h1>
+<p>Xièxie — Thank you</p>
+<h1>再见</h1>
+<p>Zàijiàn — Goodbye</p>
+<h3>What does 你好 mean?</h3>
+<button onclick="check(false)">Goodbye</button>
+<button onclick="check(true)">Hello</button>
+<button onclick="check(false)">Thank you</button>
+<p id="result" aria-live="polite"></p>
+</section>
+<section class="lesson" id="about">
+<h2>Learning belongs to everyone.</h2>
+<p>Yulingo makes learning Mandarin accessible, enjoyable and free.</p>
+</section>
+</main>
+<footer>
+<strong>语 Yulingo</strong>
+<p>Made for curious minds. Always free.</p>
+</footer>
+<script>
+function startLesson(){
+document.getElementById("lesson").hidden=false;
+document.getElementById("lesson").scrollIntoView({behavior:"smooth"});
+}
+function check(correct){
+document.getElementById("result").textContent=correct?"🎉 Correct! Well done!":"Try again!";
+}
+</script>
+</body>
+</html>
